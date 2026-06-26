@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sunny Hotel - Booking</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    @media print {
+      .navbar, .no-print { display: none; }
+      .container { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <div class="navbar">
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="booking.html" class="active">Booking</a>
+  </div>
+  <!-- Content -->
+  <div class="container">
+    <h1>📅 Room Booking</h1>
+    <!-- Form -->
+    <div class="no-print">
+      <label>Name:</label>
+      <input type="text" id="guestName" placeholder="Enter your name" />
+
+      <label>Room Type:</label>
+      <select id="roomType">
+        <option value="Standard">Standard - $60/night</option>
+        <option value="Deluxe">Deluxe - $120/night</option>
+        <option value="Suite">Suite - $200/night</option>
+      </select>
+
+      <label>Adults: <span class="hint">(1–4 guests)</span></label>
+      <select id="adults">
+        <option value="1">1 Adult</option>
+        <option value="2" selected>2 Adults (base price)</option>
+        <option value="3">3 Adults (+$20/night)</option>
+        <option value="4">4 Adults (+$40/night)</option>
+      </select>
+
+      <label>Children: <span class="hint">(under 12 · max 2)</span></label>
+      <select id="children">
+        <option value="0" selected>0 Children</option>
+        <option value="1">1 Child (+$10/night)</option>
+        <option value="2">2 Children (+$20/night)</option>
+      </select>
+
+      <label>Check-in Day:</label>
+      <select id="checkin">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+
+      <label>Check-out Day:</label>
+      <select id="checkout">
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+
+      <label>Room Number:</label>
+      <select id="roomNumber">
+        <option value="101">101</option>
+        <option value="102">102</option>
+        <option value="103">103</option>
+        <option value="201">201</option>
+        <option value="202">202</option>
+        <option value="301">301</option>
+      </select>
+
+      <!-- Live price preview -->
+      <div class="price-preview" id="pricePreview"></div>
+
+      <br />
+      <button onclick="bookRoom()">Book Room</button>
+      <p id="message"></p>
+    </div>
+    <hr />
+    <!-- Booking List -->
+    <h2 class="no-print">🛏️ Bookings</h2>
+    <ul id="bookingList" class="no-print"></ul>
+    <hr class="no-print" />
+    <!-- Invoice -->
+    <h2>🧾 Invoice</h2>
+    <div id="invoiceList"></div>
+    <button onclick="printInvoice()" id="printBtn" style="display:none;">🖨️ Print Invoice</button>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    // Update price preview whenever any selector changes
+    var inputs = ["roomType", "adults", "children", "checkin", "checkout"];
+    for (var i = 0; i < inputs.length; i++) {
+      document.getElementById(inputs[i]).addEventListener("change", updatePricePreview);
+    }
+    updatePricePreview();
+  </script>
+</body>
+</html>
